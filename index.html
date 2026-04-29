@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Soy Benjamín | El Estándar de Excelencia</title>
+    
+    <!-- FUENTES: Montserrat para cuerpo y Playfair Display para títulos de autoridad -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,700;1,900&display=swap" rel="stylesheet">
+    
+    <!-- LIBRERÍAS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            DEFAULT: '#FFD700',
+                            glow: '#F59E0B',
+                        },
+                        dark: {
+                            prime: '#0A0A0A',
+                            second: '#121212',
+                            accent: '#1A1A1A'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        [v-cloak] { display: none; }
+        .text-glow { text-shadow: 0 0 15px rgba(255, 215, 0, 0.4); }
+        .border-glow { box-shadow: 0 0 20px rgba(255, 215, 0, 0.1); }
+        .bg-glass { background: rgba(18, 18, 18, 0.8); backdrop-filter: blur(12px); }
+        
+        /* Animación personalizada para el avatar */
+        .avatar-container::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border: 2px solid #FFD700;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-dark-prime text-gray-200 font-sans selection:bg-gold selection:text-dark-prime">
+
+    <div id="app" v-cloak>
+        
+        <!-- NAVBAR MINIMALISTA -->
+        <nav class="fixed top-0 w-full z-50 py-6 px-10 flex justify-between items-center bg-glass border-b border-white/5">
+            <div class="text-2xl font-black tracking-tighter text-gold italic">B.</div>
+            <div class="hidden md:flex gap-10 text-xs font-bold tracking-widest uppercase">
+                <a href="#hero" class="hover:text-gold transition-colors">Inicio</a>
+                <a href="#skills" class="hover:text-gold transition-colors">Dominio</a>
+                <a href="#logros" class="hover:text-gold transition-colors">Élite</a>
+                <a href="#lifestyle" class="hover:text-gold transition-colors">Esencia</a>
+            </div>
+            <a href="https://github.com/Benjaminb80" target="_blank" class="border border-gold/50 px-4 py-2 text-xs font-bold hover:bg-gold hover:text-dark-prime transition-all">GITHUB</a>
+        </nav>
+
+        <!-- HERO SECTION: AGRESIVA Y ELEGANTE -->
+        <section id="hero" class="min-h-screen flex flex-col justify-center items-center px-6 relative overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-gold/5 blur-[120px] rounded-full"></div>
+            
+            <div class="z-10 text-center">
+                <div class="relative inline-block avatar-container mb-8 gs-reveal">
+                    <img src="image_6f520b.png" alt="Benjamín" class="w-32 h-32 rounded-full border-2 border-gold object-cover shadow-2xl relative z-10">
+                </div>
+                
+                <h1 class="font-serif text-5xl md:text-8xl mb-4 font-black italic gs-reveal">
+                    EL ESTÁNDAR DE <span class="text-gold text-glow">EXCELENCIA:</span> <br>
+                    <span class="uppercase tracking-tighter">Benjamín</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl font-light tracking-[0.2em] text-gray-400 uppercase max-w-2xl mx-auto gs-reveal">
+                    Arquitecto de Sistemas <span class="text-white">|</span> Maestro de Narrativa Visual <span class="text-white">|</span> Vanguardia Musical
+                </p>
+
+                <div class="mt-12 gs-reveal">
+                    <a href="#skills" class="bg-gold text-dark-prime px-10 py-4 font-black text-sm tracking-widest hover:scale-105 transition-transform inline-block">DESCUBRE EL DOMINIO</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- HARD SKILLS: GRID MODERNO -->
+        <section id="skills" class="py-32 px-6 max-w-7xl mx-auto">
+            <h2 class="font-serif text-4xl md:text-6xl mb-20 text-center italic">Dominio Estructural <span class="text-gold">&</span> Herramientas</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Skill Card -->
+                <div v-for="skill in skills" :key="skill.title" class="p-8 bg-dark-second border border-white/5 hover:border-gold/30 transition-all group gs-card">
+                    <div class="mb-6 text-gold group-hover:scale-110 transition-transform inline-block" v-html="skill.icon"></div>
+                    <h3 class="text-xl font-bold mb-4 uppercase tracking-tighter text-white">{{ skill.title }}</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">{{ skill.desc }}</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOGROS DE ÉLITE: TIMELINE -->
+        <section id="logros" class="py-32 bg-dark-second relative">
+            <div class="max-w-4xl mx-auto px-6">
+                <h2 class="font-serif text-4xl md:text-6xl mb-20 text-center italic">Logros de <span class="text-gold">Élite</span></h2>
+                
+                <div class="space-y-20 border-l border-gold/20 pl-10 relative">
+                    <div v-for="logro in logros" :key="logro.year" class="relative gs-reveal">
+                        <div class="absolute -left-[45px] top-0 w-2 h-2 bg-gold rounded-full shadow-[0_0_10px_#FFD700]"></div>
+                        <span class="text-gold font-black text-sm tracking-[0.3em] uppercase">{{ logro.year }}</span>
+                        <h3 class="text-3xl font-bold text-white mt-2">{{ logro.title }}</h3>
+                        <p class="mt-4 text-gray-400 text-lg font-light italic leading-relaxed">{{ logro.desc }}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAPACIDADES ESPECIALES -->
+        <section id="optimizacion" class="py-32 px-6 max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="gs-reveal">
+                <h2 class="font-serif text-4xl md:text-6xl mb-8 italic">Sistemas <span class="text-gold">&</span> Optimización</h2>
+                <p class="text-xl text-gray-400 font-light leading-loose mb-10 italic">
+                    Más allá del software, entiendo la lógica del silicio. Especialista en la modificación y optimización de hardware y software (consolas), rompiendo las limitaciones de fábrica.
+                </p>
+                <div class="flex items-center gap-4">
+                    <div class="h-px w-20 bg-gold"></div>
+                    <span class="text-sm font-bold tracking-[0.5em] text-gold uppercase">Inglés Intermedio B2</span>
+                </div>
+            </div>
+            <div class="bg-dark-second p-1 border-glow rounded-xl gs-reveal">
+                <div class="bg-dark-prime p-10 rounded-lg border border-white/5">
+                    <div class="flex gap-4 mb-6">
+                        <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                        <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                        <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                    </div>
+                    <div class="font-mono text-gold/80 text-sm space-y-2">
+                        <p>> system.initialize("Benjamin")</p>
+                        <p>> hardware.mod(console_type: "Global")</p>
+                        <p class="text-white">> Performance: 150% boost detected.</p>
+                        <p>> status: LEADER_IN_FIELD</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIFESTYLE -->
+        <section id="lifestyle" class="py-32 px-6 bg-glass">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-20">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 w-full text-center md:text-left">
+                    <div class="gs-reveal">
+                        <span class="text-gold font-bold text-xs tracking-widest block mb-4 uppercase">Disciplina</span>
+                        <h4 class="text-2xl font-black text-white italic">LECTURA ESTRATÉGICA</h4>
+                    </div>
+                    <div class="gs-reveal">
+                        <span class="text-gold font-bold text-xs tracking-widest block mb-4 uppercase">Sinergia</span>
+                        <h4 class="text-2xl font-black text-white italic">ESTRATEGIA EN LA CANCHA</h4>
+                    </div>
+                    <div class="gs-reveal">
+                        <span class="text-gold font-bold text-xs tracking-widest block mb-4 uppercase">Creación</span>
+                        <h4 class="text-2xl font-black text-white italic">COMPOSICIÓN ARMÓNICA</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-20 text-center border-t border-white/5">
+            <p class="text-gray-500 text-xs font-bold tracking-[0.5em] uppercase mb-4">Benjamín — El mejor en lo que hace</p>
+            <div class="flex justify-center gap-8 mb-10">
+                <a href="https://github.com/Benjaminb80" target="_blank" class="text-gold hover:scale-125 transition-transform"><i data-lucide="github"></i></a>
+            </div>
+            <p class="font-serif italic text-gray-600">Proyectando el futuro desde 2026.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const { createApp, onMounted } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    skills: [
+                        { icon: '<i data-lucide="layout"></i>', title: 'Dominio Estructural', desc: 'Arquitectura web de alto nivel mediante HTML y CSS avanzado para interfaces imbatibles.' },
+                        { icon: '<i data-lucide="git-branch"></i>', title: 'Control de Versiones', desc: 'Gestión de flujos de trabajo de élite y despliegue continuo mediante GitHub.' },
+                        { icon: '<i data-lucide="code"></i>', title: 'Entorno VS Code', desc: 'Optimización de entornos de desarrollo para máxima productividad técnica.' },
+                        { icon: '<i data-lucide="film"></i>', title: 'Narrativa Visual', desc: 'Edición de video a nivel experto. Cinematografía digital de alto impacto.' },
+                        { icon: '<i data-lucide="zap"></i>', title: 'Productividad Élite', desc: 'Dominio de Canva, PowerPoint y Word para comunicación visual de alto rango.' },
+                        { icon: '<i data-lucide="cpu"></i>', title: 'Lógica Hardware', desc: 'Modificación y optimización de sistemas y consolas a nivel de kernel y hardware.' }
+                    ],
+                    logros: [
+                        { year: '2025', title: 'Maestría Artística Musical', desc: 'Diploma de Reconocimiento en Taller de Música, destacando una sensibilidad artística superior y técnica excepcional.' },
+                        { year: 'TEMPRANO', title: 'Medalla por Esfuerzo', desc: 'Símbolo de resiliencia inquebrantable y una ética de trabajo que define mi trayectoria desde los inicios.' }
+                    ]
+                }
+            },
+            mounted() {
+                // Inicializar iconos
+                lucide.createIcons();
+
+                // GSAP Animations
+                gsap.registerPlugin(ScrollTrigger);
+
+                gsap.utils.toArray('.gs-reveal').forEach(el => {
+                    gsap.from(el, {
+                        y: 50,
+                        opacity: 0,
+                        duration: 1.2,
+                        ease: "power4.out",
+                        scrollTrigger: {
+                            trigger: el,
+                            start: "top 90%",
+                        }
+                    });
+                });
+
+                gsap.utils.toArray('.gs-card').forEach((el, i) => {
+                    gsap.from(el, {
+                        x: i % 2 === 0 ? -50 : 50,
+                        opacity: 0,
+                        duration: 1,
+                        delay: i * 0.1,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: el,
+                            start: "top 85%",
+                        }
+                    });
+                });
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

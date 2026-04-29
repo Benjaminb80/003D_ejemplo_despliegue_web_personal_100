@@ -1,0 +1,12 @@
+git init
+
+git remote add origin https://github.com/Benjaminb80/003D_ejemplo_despliegue_web_personal_100.git
+
+
+git add .
+
+git commit -m "mi web"
+
+git checkout -b page 
+
+git push origin page
